@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo Escoteiro — Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2d6a2d;
+    --verde-escuro: #1a3f1a;
+    --verde-claro: #4a9e4a;
+    --verde-neon: #5eff5e;
+    --creme: #f5f0e8;
+    --creme-escuro: #e8e0d0;
+    --marrom: #8b5e3c;
+    --marrom-escuro: #5c3a1e;
+    --amarelo: #f5c842;
+    --bg: #0f1a0f;
+    --card: #151f15;
+    --card2: #1c2a1c;
+    --texto: #d4e8d4;
+    --texto-sub: #7a9e7a;
+    --borda: #2a3f2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--texto);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ========== TELA DE LOGIN ========== */
+  #login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 80%, rgba(45,106,45,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 80% 20%, rgba(74,158,74,0.2) 0%, transparent 50%),
+      linear-gradient(160deg, #0a120a 0%, #0f1a0f 50%, #0a160a 100%);
+  }
+
+  .login-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  .login-trees {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 260px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260'%3E%3Cpolygon points='0,260 80,80 160,260' fill='%23132213'/%3E%3Cpolygon points='60,260 140,40 220,260' fill='%231a2e1a'/%3E%3Cpolygon points='200,260 290,100 380,260' fill='%23132213'/%3E%3Cpolygon points='320,260 420,60 520,260' fill='%231a2e1a'/%3E%3Cpolygon points='450,260 550,90 650,260' fill='%23132213'/%3E%3Cpolygon points='580,260 680,50 780,260' fill='%231a2e1a'/%3E%3Cpolygon points='700,260 810,80 920,260' fill='%23132213'/%3E%3Cpolygon points='860,260 960,110 1060,260' fill='%231a2e1a'/%3E%3Cpolygon points='980,260 1090,65 1200,260' fill='%23132213'/%3E%3Cpolygon points='1100,260 1150,130 1200,260' fill='%231a2e1a'/%3E%3C/svg%3E") bottom/cover no-repeat;
+  }
+
+  .login-box {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    padding: 50px 40px;
+    background: rgba(21,31,21,0.85);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 80px rgba(45,106,45,0.2), 0 30px 60px rgba(0,0,0,0.5);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .scout-emblem {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+
+  .scout-emblem svg { width: 100%; height: 100%; }
+
+  .login-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 4px;
+    color: var(--creme);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .login-subtitle {
+    font-size: 13px;
+    color: var(--texto-sub);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .google-btn {
+    width: 100%;
+    padding: 14px 20px;
+    background: #fff;
+    color: #333;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  }
+
+  .google-btn:hover {
+    background: #f5f5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  }
+
+  .google-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .login-footer {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--texto-sub);
+  }
+
+  /* ========== MODAL DE PERFIL ========== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal-box {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 36px;
+    width: 90%;
+    max-width: 400px;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .modal-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    color: var(--creme);
+  }
+
+  .modal-box p { font-size: 13px; color: var(--texto-sub); margin-bottom: 24px; }
+
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 12px; color: var(--texto-sub); margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus, .form-group select:focus { border-color: var(--verde-claro); }
+  .form-group select option { background: var(--bg); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 13px;
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .btn-primary:hover { background: var(--verde-claro); transform: translateY(-1px); }
+
+  /* ========== APP PRINCIPAL ========== */
+  #app {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+
+  /* HEADER */
+  .app-header {
+    background: var(--card);
+    border-bottom: 1px solid var(--borda);
+    padding: 0 20px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-logo svg { width: 32px; height: 32px; }
+
+  .header-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--creme);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--verde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+    cursor: pointer;
+    border: 2px solid var(--verde-claro);
+    transition: all 0.2s;
+  }
+
+  .user-avatar:hover { transform: scale(1.05); }
+
+  /* NAV */
+  .app-nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    gap: 4px;
+    padding: 0 12px;
+    overflow-x: auto;
+  }
+
+  .nav-item {
+    padding: 14px 18px;
+    color: var(--texto-sub);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-item:hover { color: var(--texto); }
+  .nav-item.active { color: var(--verde-neon); border-bottom-color: var(--verde-neon); }
+  .nav-item svg { width: 16px; height: 16px; }
+
+  /* CONTENT */
+  .app-content {
+    flex: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 30px 20px;
+  }
+
+  /* SECTION */
+  .section { display: none; animation: fadeUp 0.3s ease both; }
+  .section.active { display: block; }
+
+  /* ========== INÍCIO ========== */
+  .welcome-banner {
+    background: linear-gradient(135deg, var(--verde-escuro), var(--card2));
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .welcome-banner::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(94,255,94,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .welcome-banner h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    color: var(--creme);
+    margin-bottom: 8px;
+  }
+
+  .welcome-banner p { color: var(--texto-sub); font-size: 14px; line-height: 1.6; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--verde-claro); }
+
+  .stat-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(45,106,45,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--creme);
+    line-height: 1;
+  }
+
+  .stat-label { font-size: 12px; color: var(--texto-sub); }
+
+  .section-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--creme);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--borda);
+  }
+
+  .activity-feed {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .activity-item {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--borda);
+    transition: background 0.15s;
+  }
+
+  .activity-item:last-child { border-bottom: none; }
+  .activity-item:hover { background: var(--card2); }
+
+  .activity-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--verde-claro);
+    flex-shrink: 0;
+  }
+
+  .activity-dot.yellow { background: var(--amarelo); }
+  .activity-dot.brown { background: var(--marrom); }
+
+  .activity-text { flex: 1; font-size: 14px; }
+  .activity-time { font-size: 12px; color: var(--texto-sub); font-family: 'DM Mono'; }
+
+  /* ========== MANUAIS ========== */
+  .manuals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .manual-card {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .manual-card:hover {
+    border-color: var(--verde-claro);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+  }
+
+  .manual-cover {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .manual-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.5));
+  }
+
+  .manual-body { padding: 18px; }
+
+  .manual-tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--verde-neon);
+    margin-bottom: 6px;
+    font-family: 'DM Mono';
+  }
+
+  .manual-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--creme);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .manual-desc { font-size: 13px; color: var(--texto-sub); line-height: 1.5; margin-bottom: 14px; }
+
+  .manual-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--texto-sub);
+  }
+
+  .btn-open {
+    padding: 7px 14px;
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-open:hover { background: var(--verde-claro); }
+
+  /* MANUAL VIEWER */
+  .manual-viewer {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 32px;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .manual-viewer.active { display: block; }
+  .manuals-list.hidden { display: none; }
+
+  .viewer-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--verde-claro);
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 24px;
+    width: fit-content;
+  }
+
+  .viewer-back:hover { color: var(--verde-neon); }
+
+  .viewer-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: var(--creme);
+    margin-bottom: 6px;
+  }
+
+  .viewer-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde-neon);
+    font-family: 'DM Mono';
+    margin-bottom: 20px;
+  }
+
+  .viewer-body {
+    color: var(--texto);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  .viewer-body h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--amarelo);
+    margin: 24px 0 10px;
+  }
+
+  .viewer-body p { margin-bottom: 14px; color: var(--texto-sub); }
+  .viewer-body ul { margin-left: 20px; margin-bottom: 14px; }
+  .viewer-body li { margin-bottom: 6px; color: var(--texto-sub); }
+
+  .viewer-body .tip-box {
+    background: rgba(45,106,45,0.15);
+    border-left: 3px solid var(--verde-claro);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+
+  /* ========== GALERIA ========== */
+  .gallery-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .gallery-item {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    background: var(--card2);
+    border: 1px solid var(--borda);
+    transition: transform 0.2s;
+  }
+
+  .gallery-item:hover { transform: scale(1.02); }
+
+  .gallery-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    background: var(--card2);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-label { font-size: 12px; color: #fff; font-weight: 500; }
+
+  .btn-upload {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-upload:hover { background: var(--verde-claro); }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+
+  .lightbox.active { display: flex; }
+
+  .lightbox-inner {
+    max-width: 800px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+  }
+
+  .lightbox-img {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 10px;
+    font-size: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card);
+    min-height: 300px;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -40px; right: 0;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .lightbox-close:hover { opacity: 1; }
+  .lightbox-caption { color: var(--texto-sub); font-size: 13px; margin-top: 12px; }
+
+  /* ========== CHAT ========== */
+  .chat-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 180px);
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .chat-header {
+    padding: 16px 20px;
+    background: var(--card2);
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chat-header-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .chat-header-info strong { display: block; font-size: 15px; color: var(--creme); }
+  .chat-header-info span { font-size: 12px; color: var(--verde-neon); }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--borda); border-radius: 2px; }
+
+  .msg-wrapper {
+    display: flex;
+    flex-direction: column;
+    max-width: 72%;
+  }
+
+  .msg-wrapper.me { align-self: flex-end; align-items: flex-end; }
+  .msg-wrapper.other { align-self: flex-start; align-items: flex-start; }
+
+  .msg-sender {
+    font-size: 11px;
+    color: var(--verde-claro);
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+
+  .msg-bubble {
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: break-word;
+    position: relative;
+  }
+
+  .msg-wrapper.me .msg-bubble {
+    background: #1e4d1e;
+    border-bottom-right-radius: 4px;
+    color: var(--texto);
+  }
+
+  .msg-wrapper.other .msg-bubble {
+    background: var(--card2);
+    border-bottom-left-radius: 4px;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+  }
+
+  .msg-time {
+    font-size: 11px;
+    color: var(--texto-sub);
+    margin-top: 3px;
+    font-family: 'DM Mono';
+  }
+
+  .msg-img {
+    max-width: 260px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    margin-bottom: 4px;
+  }
+
+  .msg-img-content {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--card2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+  }
+
+  .date-divider {
+    align-self: center;
+    font-size: 11px;
+    color: var(--texto-sub);
+    background: var(--card);
+    border: 1px solid var(--borda);
+    padding: 4px 12px;
+    border-radius: 12px;
+    margin: 10px 0;
+    font-family: 'DM Mono';
+  }
+
+  .chat-input-area {
+    padding: 14px 16px;
+    background: var(--card2);
+    border-top: 1px solid var(--borda);
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .chat-input-wrap {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--borda);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    padding: 6px 14px;
+    gap: 8px;
+    transition: border-color 0.2s;
+  }
+
+  .chat-input-wrap:focus-within { border-color: var(--verde-claro); }
+
+  #chat-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    resize: none;
+    max-height: 100px;
+    padding: 4px 0;
+  }
+
+  .chat-attach-btn {
+    background: none;
+    border: none;
+    color: var(--texto-sub);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+    padding: 4px;
+  }
+
+  .chat-attach-btn:hover { color: var(--verde-claro); }
+
+  .chat-send-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--verde);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .chat-send-btn:hover { background: var(--verde-claro); transform: scale(1.05); }
+
+  .chat-send-btn svg { width: 18px; height: 18px; }
+
+  /* UPLOAD MODAL */
+  .upload-zone {
+    border: 2px dashed var(--borda);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+
+  .upload-zone:hover { border-color: var(--verde-claro); }
+  .upload-zone p { color: var(--texto-sub); font-size: 14px; margin-top: 10px; }
+  .upload-zone .upload-icon { font-size: 40px; }
+
+  .tag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-badge.verde { background: rgba(45,106,45,0.3); color: var(--verde-neon); }
+  .tag-badge.amarelo { background: rgba(245,200,66,0.2); color: var(--amarelo); }
+  .tag-badge.marrom { background: rgba(139,94,60,0.3); color: #d4956a; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .login-box { padding: 36px 24px; }
+    .app-content { padding: 16px 12px; }
+    .chat-container { height: calc(100vh - 160px); }
+    .welcome-banner { padding: 24px; }
+    .welcome-banner h2 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= TELA DE LOGIN ======= -->
+<div id="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-noise"></div>
+  <div class="login-trees"></div>
+
+  <div class="login-box">
+    <div class="scout-emblem">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="38" stroke="#2d6a2d" stroke-width="2" fill="none"/>
+        <polygon points="40,8 48,28 70,28 53,42 60,62 40,50 20,62 27,42 10,28 32,28" fill="none" stroke="#4a9e4a" stroke-width="2"/>
+        <circle cx="40" cy="40" r="8" fill="#2d6a2d"/>
+        <circle cx="40" cy="40" r="4" fill="#5eff5e"/>
+        <!-- Fleur de lis simplified -->
+        <path d="M40,18 C40,18 36,24 36,28 C36,32 40,32 40,32 C40,32 44,32 44,28 C44,24 40,18 40,18Z" fill="#f5c842" opacity="0.8"/>
+        <path d="M40,62 C40,62 36,56 36,52 C36,48 40,48 40,48 C40,48 44,48 44,52 C44,56 40,62 40,62Z" fill="#f5c842" opacity="0.8"/>
+        <path d="M18,40 C18,40 24,36 28,36 C32,36 32,40 32,40 C32,40 32,44 28,44 C24,44 18,40 18,40Z" fill="#f5c842" opacity="0.8"/>
+        <path d="M62,40 C62,40 56,36 52,36 C48,36 48,40 48,40 C48,40 48,44 52,44 C56,44 62,40 62,40Z" fill="#f5c842" opacity="0.8"/>
+      </svg>
+    </div>
+    <div class="login-title">Escoteiros</div>
+    <div class="login-subtitle">Portal do Grupo</div>
+
+    <button class="google-btn" onclick="startLogin()">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      Entrar com Google
+    </button>
+
+    <div class="login-footer">Apenas membros autorizados do grupo</div>
+  </div>
+</div>
+
+<!-- ======= MODAL DE PERFIL ======= -->
+<div class="modal-overlay" id="profile-modal">
+  <div class="modal-box">
+    <h3>Complete seu Perfil</h3>
+    <p>Preencha seus dados para continuar</p>
+    <div class="form-group">
+      <label>Nome Completo</label>
+      <input type="text" id="inp-name" placeholder="Seu nome de escoteiro" />
+    </div>
+    <div class="form-group">
+      <label>Patrulha</label>
+      <select id="inp-patrulha">
+        <option value="">Selecione sua patrulha</option>
+        <option>Patrulha Leão</option>
+        <option>Patrulha Águia</option>
+        <option>Patrulha Lobo</option>
+        <option>Patrulha Cobra</option>
+        <option>Patrulha Urso</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Função</label>
+      <select id="inp-role">
+        <option value="">Selecione</option>
+        <option>Escoteiro</option>
+        <option>Sênior</option>
+        <option>Patrulheiro</option>
+        <option>Chefe de Patrulha</option>
+        <option>Chefe de Grupo</option>
+        <option>Assistente</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="finishSetup()">Entrar no Portal →</button>
+  </div>
+</div>
+
+<!-- ======= LIGHTBOX ======= -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div class="lightbox-img" id="lightbox-img"></div>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+</div>
+
+<!-- ======= MODAL UPLOAD GALERIA ======= -->
+<div class="modal-overlay" id="gallery-upload-modal">
+  <div class="modal-box">
+    <h3>Adicionar Foto</h3>
+    <p>Compartilhe momentos do grupo</p>
+    <div class="upload-zone" onclick="document.getElementById('gallery-file-input').click()">
+      <div class="upload-icon">📁</div>
+      <p>Clique para selecionar uma imagem</p>
+      <input type="file" id="gallery-file-input" accept="image/*" style="display:none" onchange="handleGalleryUpload(event)"/>
+    </div>
+    <div class="form-group">
+      <label>Legenda</label>
+      <input type="text" id="gallery-caption-inp" placeholder="Descreva a foto..."/>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-primary" style="background:var(--card2);border:1px solid var(--borda)" onclick="closeModal('gallery-upload-modal')">Cancelar</button>
+      <button class="btn-primary" onclick="confirmGalleryUpload()">Publicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= APP PRINCIPAL ======= -->
+<div id="app">
+  <header class="app-header">
+    <div class="header-logo">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="15" stroke="#2d6a2d" stroke-width="1.5"/>
+        <path d="M16,4 C16,4 13,9 13,12 C13,15 16,15 16,15 C16,15 19,15 19,12 C19,9 16,4 16,4Z" fill="#f5c842"/>
+        <path d="M16,28 C16,28 13,23 13,20 C13,17 16,17 16,17 C16,17 19,17 19,20 C19,23 16,28 16,28Z" fill="#f5c842"/>
+        <path d="M4,16 C4,16 9,13 12,13 C15,13 15,16 15,16 C15,16 15,19 12,19 C9,19 4,16 4,16Z" fill="#f5c842"/>
+        <path d="M28,16 C28,16 23,13 20,13 C17,13 17,16 17,16 C17,16 17,19 20,19 C23,19 28,16 28,16Z" fill="#f5c842"/>
+        <circle cx="16" cy="16" r="3" fill="#5eff5e"/>
+      </svg>
+      <span class="header-title">Escoteiros</span>
+    </div>
+    <div class="header-right">
+      <span style="font-size:13px;color:var(--texto-sub)" id="header-patrulha"></span>
+      <div class="user-avatar" id="user-avatar" title="Meu Perfil">?</div>
+    </div>
+  </header>
+
+  <nav class="app-nav">
+    <div class="nav-item active" onclick="showSection('inicio')">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5L1 7h2v7h4v-4h2v4h4V7h2L8 1.5z"/></svg>
+      Início
+    </div>
+    <div class="nav-item" onclick="showSection('manuais')">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1zm1 2v8h8V4H4zm1 1h6v1H5V5zm0 2h6v1H5V7zm0 2h4v1H5V9z"/></svg>
+      Manuais
+    </div>
+    <div class="nav-item" onclick="showSection('galeria')">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 3a1 1 0 011-1h12a1 1 0 011 1v10a1 1 0 01-1 1H2a1 1 0 01-1-1V3zm1 0v6l3-2 4 5 2-2 2 2V3H2z"/></svg>
+      Galeria
+    </div>
+    <div class="nav-item" onclick="showSection('chat')">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 3h12v8H9l-3 2.5V11H2V3zm1 1v6h3v1.5L8.5 10H13V4H3z"/></svg>
+      Chat do Grupo
+    </div>
+  </nav>
+
+  <main class="app-content">
+
+    <!-- INÍCIO -->
+    <div class="section active" id="section-inicio">
+      <div class="welcome-banner">
+        <h2 id="welcome-msg">Bem-vindo ao Portal</h2>
+        <p>Semper Paratus — esteja sempre preparado. Aqui você encontra tudo do seu grupo escoteiro.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👤</div>
+          <div>
+            <div class="stat-num">24</div>
+            <div class="stat-label">Membros ativos</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📖</div>
+          <div>
+            <div class="stat-num">8</div>
+            <div class="stat-label">Manuais</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📸</div>
+          <div>
+            <div class="stat-num" id="photo-count">6</div>
+            <div class="stat-label">Fotografias</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏕️</div>
+          <div>
+            <div class="stat-num">3</div>
+            <div class="stat-label">Acampamentos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">Atividades Recentes</div>
+      <div class="activity-feed">
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div class="activity-text"><strong>João Silva</strong> adicionou uma nova foto na galeria</div>
+          <div class="activity-time">14:32</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot yellow"></div>
+          <div class="activity-text">Manual de <strong>Primeiros Socorros</strong> atualizado</div>
+          <div class="activity-time">11:20</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div class="activity-text"><strong>Maria Santos</strong> enviou mensagem no chat</div>
+          <div class="activity-time">10:05</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot brown"></div>
+          <div class="activity-text">Próximo acampamento agendado para <strong>15 de Maio</strong></div>
+          <div class="activity-time">Ontem</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div class="activity-text"><strong>Pedro Lima</strong> concluiu o teste de nós</div>
+          <div class="activity-time">Ontem</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANUAIS -->
+    <div class="section" id="section-manuais">
+      <div class="manuals-list" id="manuals-list">
+        <div class="section-heading">Biblioteca de Manuais</div>
+        <div class="manuals-grid" id="manuals-grid"></div>
+      </div>
+      <div class="manual-viewer" id="manual-viewer">
+        <div class="viewer-back" onclick="closeViewer()">← Voltar para Manuais</div>
+        <div class="viewer-tag" id="viewer-tag"></div>
+        <div class="viewer-title" id="viewer-title"></div>
+        <div class="viewer-body" id="viewer-body"></div>
+      </div>
+    </div>
+
+    <!-- GALERIA -->
+    <div class="section" id="section-galeria">
+      <div class="gallery-toolbar">
+        <div class="section-heading" style="margin-bottom:0">Galeria do Grupo</div>
+        <button class="btn-upload" onclick="openModal('gallery-upload-modal')">
+          <svg viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="M7 1v8H5l3 4 3-4H9V1H7zm-4 12v2h10v-2H3z"/></svg>
+          Adicionar Foto
+        </button>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="section" id="section-chat">
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="chat-header-icon">⛺</div>
+          <div class="chat-header-info">
+            <strong>Grupo Escoteiro — Todos</strong>
+            <span>● 24 membros online</span>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-area">
+          <div class="chat-input-wrap">
+            <label class="chat-attach-btn" title="Enviar foto">
+              📎
+              <input type="file" accept="image/*" style="display:none" onchange="sendChatImage(event)"/>
+            </label>
+            <textarea id="chat-input" rows="1" placeholder="Digite uma mensagem..." onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+          </div>
+          <button class="chat-send-btn" onclick="sendMessage()">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ============================
+// STATE
+// ============================
+let currentUser = null;
+
+const manuais = [
+  {
+    id: 1, emoji: '🏕️', tag: 'SOBREVIVÊNCIA', color: 'linear-gradient(135deg,#1a3a1a,#2d6a2d)',
+    title: 'Manual de Acampamento e Sobrevivência',
+    desc: 'Técnicas essenciais para montar acampamentos, orientação na natureza e sobrevivência ao ar livre.',
+    paginas: 48, nivel: 'Intermediário',
+    conteudo: `
+      <h3>1. Escolha do Local de Acampamento</h3>
+      <p>A escolha do local é fundamental para uma boa experiência. Procure terrenos planos, protegidos do vento e distantes de cursos d'água (pelo menos 60 metros) para evitar enchentes e proteger o ecossistema aquático.</p>
+      <ul>
+        <li>Terreno levemente inclinado para drenagem da chuva</li>
+        <li>Presença de árvores para sombra e ancoragem</li>
+        <li>Distância segura de penhascos e ravinas</li>
+        <li>Visibilidade do horizonte para orientação</li>
+      </ul>
+      <div class="tip-box">💡 <strong>Dica:</strong> Sempre inspecione o solo antes de montar a barraca. Pedras ou raízes podem arruinar o sono e danificar o piso da barraca.</div>
+      <h3>2. Montagem da Barraca</h3>
+      <p>Antes de sair para o campo, pratique a montagem da sua barraca em casa. Em condições adversas, você precisará fazê-lo com rapidez, possivelmente à noite ou com chuva.</p>
+      <h3>3. Fogo Seguro</h3>
+      <p>Construa uma fogueira segura sempre com pedras ao redor, a pelo menos 3 metros de arbustos e galhos baixos. Nunca deixe o fogo sem supervisão e sempre extinga completamente antes de dormir.</p>
+      <ul>
+        <li>Método isco: palha seca, lascas finas e galhos grossos</li>
+        <li>Fogo em estrela para longa duração</li>
+        <li>Extinção: água + mistura do solo</li>
+      </ul>
+      <div class="tip-box">🔥 <strong>Regra de ouro:</strong> Se não consiguir tocar as cinzas com a mão, o fogo não está completamente apagado.</div>
+    `
+  },
+  {
+    id: 2, emoji: '🩹', tag: 'SAÚDE', color: 'linear-gradient(135deg,#3a1a1a,#8b3a3a)',
+    title: 'Primeiros Socorros no Campo',
+    desc: 'Procedimentos básicos de primeiros socorros para situações de emergência durante atividades externas.',
+    paginas: 36, nivel: 'Básico',
+    conteudo: `
+      <h3>1. Avaliação da Cena</h3>
+      <p>Antes de qualquer ação, garanta sua própria segurança e a da vítima. Identifique riscos potenciais no ambiente: animais, pedras instáveis, corrente elétrica, trânsito ou outros perigos.</p>
+      <div class="tip-box">⚠️ Um socorrista ferido não pode ajudar ninguém. Segurança em primeiro lugar.</div>
+      <h3>2. Protocolo ABC</h3>
+      <ul>
+        <li><strong>A — Airway (Vias aéreas):</strong> Certifique-se de que estão desobstruídas</li>
+        <li><strong>B — Breathing (Respiração):</strong> Verifique movimentos torácicos</li>
+        <li><strong>C — Circulation (Circulação):</strong> Verifique pulso e sangramento</li>
+      </ul>
+      <h3>3. Tratamento de Ferimentos</h3>
+      <p>Para cortes e abrasões: lave com água limpa abundantemente, aplique antisséptico (se disponível) e cubra com curativo limpo. Troque o curativo diariamente ou quando úmido.</p>
+      <h3>4. Picadas e Mordidas</h3>
+      <p>Em caso de picada de cobra: imobilize o membro, mantenha abaixo do nível do coração, remova anéis e pulseiras, e busque atendimento médico com urgência. Não aplique torniquete, não incise e não sugue o veneno.</p>
+    `
+  },
+  {
+    id: 3, emoji: '🧭', tag: 'NAVEGAÇÃO', color: 'linear-gradient(135deg,#1a1a3a,#3a3a8b)',
+    title: 'Orientação e Navegação',
+    desc: 'Uso de bússola, leitura de mapas topográficos e navegação por estrelas e pontos cardeais.',
+    paginas: 52, nivel: 'Avançado',
+    conteudo: `
+      <h3>1. Uso da Bússola</h3>
+      <p>A bússola é sua principal ferramenta de orientação. O ponteiro vermelho sempre aponta para o Norte Magnético — que difere ligeiramente do Norte Geográfico dependendo de sua localização no planeta.</p>
+      <h3>2. Leitura de Mapas Topográficos</h3>
+      <p>As curvas de nível representam altitudes iguais. Quando próximas, indicam terreno íngreme. Quando espaçadas, indicam terreno plano. O intervalo entre curvas é indicado na legenda do mapa.</p>
+      <ul>
+        <li>Escala 1:25.000 — uso em trilhas</li>
+        <li>Escala 1:50.000 — planejamento regional</li>
+        <li>Norte sempre para cima (convencional)</li>
+      </ul>
+      <div class="tip-box">🌟 <strong>Navegação noturna:</strong> No hemisfério sul, o Cruzeiro do Sul aponta aproximadamente para o Sul. Prolongue o eixo maior da Cruz 4,5 vezes para localizar o Polo Sul Celeste.</div>
+      <h3>3. Azimutes e Triangulação</h3>
+      <p>O azimute é a medida em graus no sentido horário a partir do Norte (0°). Use dois ou três pontos de referência visíveis para triangular sua posição exata no mapa.</p>
+    `
+  },
+  {
+    id: 4, emoji: '🪢', tag: 'TÉCNICAS', color: 'linear-gradient(135deg,#2a1a0a,#8b5e3c)',
+    title: 'Nós e Amarrações',
+    desc: 'Os principais nós escoteiros, suas aplicações práticas e como executá-los corretamente no campo.',
+    paginas: 28, nivel: 'Básico',
+    conteudo: `
+      <h3>1. Os Seis Nós Fundamentais</h3>
+      <p>Todo escoteiro deve dominar os seis nós básicos antes de avançar para técnicas mais complexas. Pratique até conseguir fazê-los de olhos fechados e com uma mão só.</p>
+      <ul>
+        <li><strong>Nó simples:</strong> Base para outros nós, serve como batente</li>
+        <li><strong>Nó de oito:</strong> Mais resistente que o simples, não trava sob carga</li>
+        <li><strong>Nó de pescador:</strong> Une duas cordas do mesmo diâmetro</li>
+        <li><strong>Nó de fita:</strong> Une fitas planas e cordas de material diferente</li>
+        <li><strong>Volta do fiel:</strong> Amarração a mourões e postes</li>
+        <li><strong>Nó de escota:</strong> Une cordas de diâmetros diferentes</li>
+      </ul>
+      <div class="tip-box">🪢 <strong>Regra dos nós:</strong> Um bom nó é aquele que você faz facilmente, que aguenta a carga necessária e que você consegue desfazer mesmo após muita tensão.</div>
+      <h3>2. Amarrações para Construções</h3>
+      <p>As amarrações são usadas para unir varas e construir estruturas no campo, como pontes, torres e tendas. As principais são: amarração quadrada, diagonal e de pilar.</p>
+    `
+  },
+  {
+    id: 5, emoji: '🌿', tag: 'NATUREZA', color: 'linear-gradient(135deg,#0a2a1a,#1a5a3a)',
+    title: 'Flora e Fauna Brasileira',
+    desc: 'Guia de identificação de plantas medicinais, animais nativos e espécies perigosas do Brasil.',
+    paginas: 64, nivel: 'Intermediário',
+    conteudo: `
+      <h3>1. Plantas Comestíveis Comuns</h3>
+      <p>A natureza oferece recursos alimentares em situações de sobrevivência. No entanto, nunca consuma uma planta sem ter 100% de certeza de sua identificação — muitas espécies perigosas se assemelham às comestíveis.</p>
+      <div class="tip-box">⚠️ <strong>Teste universal de comestibilidade:</strong> Antes de consumir qualquer planta desconhecida, siga o protocolo de teste em 8 etapas que leva pelo menos 8 horas. Nunca se arrisque com pressa.</div>
+      <h3>2. Fauna — Animais Peçonhentos</h3>
+      <p>O Brasil possui diversas espécies peçonhentas. As principais são: cobras (Bothrops, Crotalus, Lachesis), aranhas (caranguejeira, armadeira, aranha-marrom) e escorpiões (Tityus serrulatus).</p>
+      <h3>3. Conservação e Princípio Sem Rastros</h3>
+      <p>O escoteiro tem compromisso com a natureza. Siga os 7 princípios do "Deixe Nenhum Rastro": planeje com antecedência, viaje em superfícies duráveis, descarte resíduos adequadamente e respeite a vida selvagem.</p>
+    `
+  },
+  {
+    id: 6, emoji: '🏅', tag: 'HISTÓRIA', color: 'linear-gradient(135deg,#2a2a0a,#6a6a1a)',
+    title: 'História do Escotismo',
+    desc: 'Da fundação por Baden-Powell em 1907 até o movimento escoteiro brasileiro atual.',
+    paginas: 40, nivel: 'Básico',
+    conteudo: `
+      <h3>1. Robert Baden-Powell</h3>
+      <p>O Escotismo foi fundado por Robert Stephenson Smyth Baden-Powell (BP), um general britânico que se inspirou em suas experiências militares na África do Sul para criar um movimento educativo para jovens.</p>
+      <h3>2. O Primeiro Acampamento</h3>
+      <p>Em agosto de 1907, BP realizou o primeiro acampamento escoteiro na Ilha de Brownsea, na Inglaterra, com 22 jovens de diferentes origens sociais. Esse evento é considerado o nascimento oficial do Escotismo.</p>
+      <div class="tip-box">📖 Em 1908, BP publicou "Scouting for Boys" — o livro que deu início ao movimento mundial.</div>
+      <h3>3. Escotismo no Brasil</h3>
+      <p>O movimento chegou ao Brasil em 1910, sendo uma das primeiras nações a adotar o escotismo fora do Reino Unido. A União dos Escoteiros do Brasil (UEB) é a organização nacional filiada à Organização Mundial do Movimento Escoteiro (OMME).</p>
+      <h3>4. A Lei e a Promessa Escoteira</h3>
+      <p>Os valores fundamentais do escotismo são expressos na Lei e na Promessa Escoteira, que orientam a conduta do escoteiro em todos os aspectos da vida: honra, lealdade, serviço, fraternidade e amor à natureza.</p>
+    `
+  },
+];
+
+const galleryPhotos = [
+  { id: 1, emoji: '🏕️', label: 'Acampamento de Verão 2024', author: 'João Silva' },
+  { id: 2, emoji: '🌲', label: 'Trilha da Serra', author: 'Maria Santos' },
+  { id: 3, emoji: '🔥', label: 'Noite de Fogueira', author: 'Pedro Lima' },
+  { id: 4, emoji: '🪢', label: 'Treino de Nós', author: 'Ana Costa' },
+  { id: 5, emoji: '⛅', label: 'Amanhecer no Pico', author: 'Carlos Alves' },
+  { id: 6, emoji: '🎒', label: 'Preparação para a Trilha', author: 'Lígia Ferreira' },
+];
+
+const chatMessages = [
+  { id: 1, sender: 'Maria Santos', text: 'Boa tarde pessoal! 👋 Alguém viu o manual de primeiros socorros atualizado?', time: '10:02', me: false },
+  { id: 2, sender: 'João Silva', text: 'Oi Maria! Sim, tá na seção de Manuais aqui no portal. Muito bom o conteúdo novo sobre picadas!', time: '10:05', me: false },
+  { id: 3, sender: 'Pedro Lima', text: 'Ótimo! Pessoal, não esqueçam que o acampamento de maio é no dia 15. Quem confirma presença?', time: '10:10', me: false },
+  { id: 4, sender: 'Você', text: 'Confirmado! Já separei o equipamento 🎒', time: '10:14', me: true },
+  { id: 5, sender: 'Ana Costa', text: 'Eu e o Carlos vamos! Alguém lembra qual é o ponto de encontro?', time: '10:18', me: false },
+  { id: 6, sender: 'Pedro Lima', text: 'Ponto de encontro é na sede do grupo às 07h00. Tragam café da manhã para compartilhar!', time: '10:20', me: false },
+];
+
+let pendingGalleryUpload = null;
+
+// ============================
+// AUTH
+// ============================
+function startLogin() {
+  const emails = [
+    'carlos.escoteiro@gmail.com',
+    'ana.scout@gmail.com',
+    'pedro.silva@gmail.com',
+    'lucas.patrulha@gmail.com'
+  ];
+  const email = emails[Math.floor(Math.random() * emails.length)];
+  localStorage.setItem('scout_email', email);
+  openModal('profile-modal');
+}
+
+function finishSetup() {
+  const name = document.getElementById('inp-name').value.trim();
+  const patrulha = document.getElementById('inp-patrulha').value;
+  const role = document.getElementById('inp-role').value;
+
+  if (!name || !patrulha || !role) {
+    alert('Preencha todos os campos para continuar.');
+    return;
+  }
+
+  currentUser = {
+    name,
+    patrulha,
+    role,
+    email: localStorage.getItem('scout_email'),
+    initials: name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2)
+  };
+
+  closeModal('profile-modal');
+  launchApp();
+}
+
+function launchApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  const app = document.getElementById('app');
+  app.style.display = 'flex';
+
+  document.getElementById('user-avatar').textContent = currentUser.initials;
+  document.getElementById('header-patrulha').textContent = currentUser.patrulha;
+  document.getElementById('welcome-msg').textContent = `Bem-vindo, ${currentUser.name.split(' ')[0]}! 👋`;
+
+  renderManuais();
+  renderGallery();
+  renderChat();
+}
+
+// ============================
+// NAVIGATION
+// ============================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item')[['inicio','manuais','galeria','chat'].indexOf(id)].classList.add('active');
+}
+
+// ============================
+// MANUAIS
+// ============================
+function renderManuais() {
+  const grid = document.getElementById('manuals-grid');
+  grid.innerHTML = manuais.map(m => `
+    <div class="manual-card" onclick="openManual(${m.id})">
+      <div class="manual-cover" style="background:${m.color}">
+        <span style="font-size:56px;position:relative;z-index:1">${m.emoji}</span>
+      </div>
+      <div class="manual-body">
+        <div class="manual-tag">${m.tag}</div>
+        <div class="manual-title">${m.title}</div>
+        <div class="manual-desc">${m.desc}</div>
+        <div class="manual-meta">
+          <span style="display:flex;gap:8px;align-items:center">
+            <span class="tag-badge verde">${m.nivel}</span>
+            <span style="font-family:'DM Mono';font-size:11px">${m.paginas}p</span>
+          </span>
+          <button class="btn-open" onclick="event.stopPropagation();openManual(${m.id})">Abrir →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openManual(id) {
+  const m = manuais.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById('manuals-list').classList.add('hidden');
+  const viewer = document.getElementById('manual-viewer');
+  viewer.classList.add('active');
+  document.getElementById('viewer-tag').textContent = m.tag;
+  document.getElementById('viewer-title').textContent = m.title;
+  document.getElementById('viewer-body').innerHTML = m.conteudo;
+}
+
+function closeViewer() {
+  document.getElementById('manual-viewer').classList.remove('active');
+  document.getElementById('manuals-list').classList.remove('hidden');
+}
+
+// ============================
+// GALERIA
+// ============================
+function renderGallery() {
+  const grid = document.getElementById('gallery-grid');
+  grid.innerHTML = galleryPhotos.map((p, i) => {
+    if (p.dataUrl) {
+      return `
+        <div class="gallery-item" onclick="openLightbox('${p.dataUrl}','${p.label}')">
+          <img src="${p.dataUrl}" style="width:100%;height:100%;object-fit:cover"/>
+          <div class="gallery-overlay"><span class="gallery-label">${p.label}</span></div>
+        </div>`;
+    }
+    return `
+      <div class="gallery-item" onclick="openLightbox('emoji:${p.emoji}','${p.label}')">
+        <div class="gallery-img">${p.emoji}</div>
+        <div class="gallery-overlay"><span class="gallery-label">${p.label}</span></div>
+      </div>`;
+  }).join('');
+  document.getElementById('photo-count').textContent = galleryPhotos.length;
+}
+
+function handleGalleryUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => { pendingGalleryUpload = e.target.result; };
+  reader.readAsDataURL(file);
+}
+
+function confirmGalleryUpload() {
+  const caption = document.getElementById('gallery-caption-inp').value.trim() || 'Foto do grupo';
+  galleryPhotos.push({
+    id: Date.now(),
+    dataUrl: pendingGalleryUpload,
+    label: caption,
+    author: currentUser ? currentUser.name : 'Você'
+  });
+  pendingGalleryUpload = null;
+  document.getElementById('gallery-caption-inp').value = '';
+  document.getElementById('gallery-file-input').value = '';
+  closeModal('gallery-upload-modal');
+  renderGallery();
+}
+
+function openLightbox(src, caption) {
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lightbox-img');
+  lb.classList.add('active');
+  document.getElementById('lightbox-caption').textContent = caption;
+  if (src.startsWith('emoji:')) {
+    img.style.fontSize = '120px';
+    img.textContent = src.replace('emoji:', '');
+  } else {
+    img.style.fontSize = '';
+    img.innerHTML = `<img src="${src}" style="max-width:100%;max-height:70vh;border-radius:10px"/>`;
+  }
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+// ============================
+// CHAT
+// ============================
+function renderChat() {
+  const container = document.getElementById('chat-messages');
+  let html = `<div class="date-divider">Hoje</div>`;
+  chatMessages.forEach(m => {
+    html += renderMsg(m);
+  });
+  container.innerHTML = html;
+  container.scrollTop = container.scrollHeight;
+}
+
+function renderMsg(m) {
+  const cls = m.me ? 'me' : 'other';
+  let content = '';
+  if (m.imageUrl) {
+    content = `<div class="msg-img" onclick="openLightbox('${m.imageUrl}','Foto de ${m.sender}')">
+      <img src="${m.imageUrl}" style="width:100%;border-radius:10px"/>
+    </div>`;
+    if (m.text) content += `<div class="msg-bubble">${m.text}</div>`;
+  } else if (m.imageEmoji) {
+    content = `<div class="msg-img" onclick="openLightbox('emoji:${m.imageEmoji}','Foto de ${m.sender}')">
+      <div class="msg-img-content">${m.imageEmoji}</div>
+    </div>`;
+  } else {
+    content = `<div class="msg-bubble">${m.text}</div>`;
+  }
+  return `
+    <div class="msg-wrapper ${cls}">
+      ${!m.me ? `<div class="msg-sender">${m.sender}</div>` : ''}
+      ${content}
+      <div class="msg-time">${m.time}</div>
+    </div>`;
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  const now = new Date();
+  const time = now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
+  const msg = { id: Date.now(), sender: currentUser ? currentUser.name : 'Você', text, time, me: true };
+  chatMessages.push(msg);
+  const container = document.getElementById('chat-messages');
+  container.insertAdjacentHTML('beforeend', renderMsg(msg));
+  container.scrollTop = container.scrollHeight;
+  input.value = '';
+  input.style.height = 'auto';
+  simulateReply();
+}
+
+function sendChatImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const now = new Date();
+    const time = now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
+    const msg = { id: Date.now(), sender: currentUser ? currentUser.name : 'Você', imageUrl: e.target.result, time, me: true };
+    chatMessages.push(msg);
+    const container = document.getElementById('chat-messages');
+    container.insertAdjacentHTML('beforeend', renderMsg(msg));
+    container.scrollTop = container.scrollHeight;
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function handleChatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+const autoReplies = [
+  { sender: 'Maria Santos', text: 'Ótimo! 🌿' },
+  { sender: 'João Silva', text: 'Semper Paratus! 🏕️' },
+  { sender: 'Pedro Lima', text: 'Pode contar com a patrulha! 👍' },
+  { sender: 'Ana Costa', text: 'Perfeito! Vejo vocês lá 😊' },
+];
+
+let replyTimeout = null;
+function simulateReply() {
+  if (replyTimeout) clearTimeout(replyTimeout);
+  replyTimeout = setTimeout(() => {
+    const reply = autoReplies[Math.floor(Math.random() * autoReplies.length)];
+    const now = new Date();
+    const time = now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
+    const msg = { ...reply, id: Date.now(), time, me: false };
+    chatMessages.push(msg);
+    const container = document.getElementById('chat-messages');
+    container.insertAdjacentHTML('beforeend', renderMsg(msg));
+    container.scrollTop = container.scrollHeight;
+  }, 1200 + Math.random() * 1500);
+}
+
+// ============================
+// MODALS
+// ============================
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeLightbox();
+    closeModal('gallery-upload-modal');
+  }
+});
+</script>
+</body>
+</html>
